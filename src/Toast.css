@@ -1,0 +1,52 @@
+.toast-card {
+    position: fixed;
+    top: 85px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #0f2a0f;
+    color: white;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border-left: 6px solid #a4ff4f;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    max-width: 350px;
+    animation: slideIn 0.35s ease;
+}
+
+.toast-card.remove {
+    border-left-color: #ff3b30;
+}
+
+.toast-card p {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.toast-icon {
+    font-size: 22px;
+}
+
+.toast-card button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

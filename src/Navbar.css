@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.T-Bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 30px;
+    background: #0f2a0f;
+    border-bottom: 3px solid #a4ff4f;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 45px;
+    width: 45px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #a4ff4f;
+}
+
+.logo span {
+    font-family: "Unbounded", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.logo:hover span {
+    color: #a4ff4f;
+}
+
+.search-box {
+    display: flex;
+    flex: 1;
+    max-width: 450px;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 10px 20px;
+    border: none;
+    background: #a4ff4f;
+    color: #0f2a0f;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.links a,
+.nav-actions a {
+    position: relative;
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.links a::after,
+.nav-actions a::after {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 2px;
+    background: #a4ff4f;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-in-out;
+}
+
+.links a:hover,
+.links a.active,
+.nav-actions a:hover,
+.nav-actions a.active {
+    color: #a4ff4f;
+}
+
+.links a:hover::after,
+.links a.active::after,
+.nav-actions a:hover::after,
+.nav-actions a.active::after {
+    transform: scaleX(1);
+}
+
+.cart-link {
+    position: relative;
+}
+
+.cart-label {
+    margin-left: 5px;
+}
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -14px;
+    background: #ff3b30;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    height: 19px;
+    width: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+    .T-Bar {
+        flex-wrap: wrap;
+        padding: 12px 15px;
+    }
+
+    .search-box {
+        order: 3;
+        max-width: 100%;
+    }
+}
+
+/* Toggle button hidden on desktop */
+.toggle-btn {
+    display: none;
+}
+
+/* Only for 425px and below */
+@media (max-width: 500px) {
+    .T-Bar {
+        flex-wrap: wrap;
+        padding: 12px 15px;
+        gap: 12px;
+    }
+
+    .logo span{
+        font-size: 20px;
+    }
+
+    .cart-label {
+        display: none;
+    }
+
+    .toggle-btn {
+        display: block;
+        background: transparent;
+        border: 2px solid #a4ff4f;
+        color: #a4ff4f;
+        font-size: 22px;
+        line-height: 1;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition:
+            transform 0.2s ease,
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .toggle-btn:active {
+        transform: scale(0.92);
+    }
+
+    .toggle-btn:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 3px;
+    }
+
+    .toggle-btn.open {
+        background: rgba(164, 255, 79, 0.12);
+    }
+
+    .toggle-icon {
+        display: block;
+        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .toggle-btn.open .toggle-icon {
+        transform: rotate(90deg) scale(1.08);
+    }
+
+    .search-box {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .nav-actions {
+        order: 1;
+        margin-left: auto;
+    }
+
+    .links {
+        display: flex;
+        order: 4;
+        flex: 1 1 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        max-height: 0;
+        padding: 0 5px;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease,
+            opacity 0.2s ease,
+            transform 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+
+    .links.open {
+        max-height: 180px;
+        padding: 15px 5px 5px;
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition:
+            max-height 0.3s ease,
+            padding 0.3s ease,
+            opacity 0.2s ease,
+            transform 0.3s ease,
+            visibility 0s;
+    }
+
+    .links a {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toggle-btn,
+    .toggle-icon,
+    .links a::after {
+        transition: none;
+    }
+}
